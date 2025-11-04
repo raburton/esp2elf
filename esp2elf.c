@@ -199,7 +199,7 @@ int ParseBin(uint8_t *userrom, int rom_offset, char *elffile, int irom_start, in
     CreateElf(fd, entry, sect_count + 2);
 
     // add bootrom
-    Elf_Scn *bootrom_scn = AddElfProgSection(bootrom_bin, bootrom_bin_len, 0x40000000);
+    Elf_Scn *bootrom_scn = AddElfProgSection(userrom, irom_len, 0x40000000);
 
     // add irom0
     AddElfProgSection(userrom+irom_start, irom_len, 0x40200000 + irom_start);
